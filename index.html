@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f7fb">
+  <title>Dashboard | Spendly</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  
+<section class="auth-screen" id="auth-screen" aria-labelledby="auth-title">
+  <div class="auth-layout">
+
+    <!-- Left introduction section -->
+    <div class="auth-info">
+      <div class="auth-info-brand">
+        <span class="brand-icon">₹</span>
+        <span>Spendly</span>
+      </div>
+
+      <p class="eyebrow">SMARTER MONEY MANAGEMENT</p>
+
+      <h2>Take control of your money.</h2>
+
+      <p class="auth-info-description">
+        Manage your finances with confidence.
+        Track expenses, monitor budgets and
+        understand your spending habits.
+      </p>
+
+      <div class="auth-features">
+        <div class="auth-feature">
+          <span>↗</span>
+          <div>
+            <strong>Track your expenses</strong>
+            <p>Keep every transaction organised.</p>
+          </div>
+        </div>
+
+        <div class="auth-feature">
+          <span>₹</span>
+          <div>
+            <strong>Manage your budget</strong>
+            <p>Stay on top of your monthly spending.</p>
+          </div>
+        </div>
+
+        <div class="auth-feature">
+          <span>▥</span>
+          <div>
+            <strong>Understand your finances</strong>
+            <p>Explore your spending insights.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Existing login card -->
+    <div class="auth-card">
+      <a class="auth-brand" href="#" aria-label="Spendly">
+        <span class="brand-icon">₹</span>
+        <span>Spendly</span>
+      </a>
+
+      <p class="eyebrow" id="auth-eyebrow">WELCOME BACK</p>
+      <h1 id="auth-title">Sign in to Spendly</h1>
+      <p class="auth-intro" id="auth-intro">
+        Your personal money overview, all in one place.
+      </p>
+
+      <form id="auth-form">
+        <div class="form-group" id="auth-name-group" hidden>
+          <label for="auth-name">Your name</label>
+          <input id="auth-name" type="text" maxlength="60"
+            autocomplete="name" placeholder="Your name">
+        </div>
+
+        <div class="form-group">
+          <label for="auth-email">Email address</label>
+          <input id="auth-email" type="email"
+            autocomplete="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="auth-password">Password</label>
+          <input id="auth-password" type="password"
+            minlength="6" autocomplete="current-password"
+            placeholder="At least 6 characters" required>
+        </div>
+
+        <p class="auth-message" id="auth-message"
+          role="status" aria-live="polite"></p>
+
+        <button class="primary-button auth-submit"
+          id="auth-submit" type="submit">Sign in</button>
+      </form>
+
+      <p class="auth-switch-copy" id="auth-switch-copy">
+        Don't have an account?
+        <button class="auth-switch-button"
+          id="auth-switch" type="button">Create one</button>
+      </p>
+
+      <p class="auth-legal">
+        Your account is protected by Firebase Authentication.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+  <div class="app-container" id="app-container" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard" aria-label="Spendly home">
+        <span class="brand-icon">₹</span>
+        <span>Spendly</span>
+      </a>
+
+      <p class="nav-heading">MENU</p>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#dashboard" data-page="dashboard">
+          <span class="nav-icon">⌂</span><span>Dashboard</span>
+        </a>
+        <a class="nav-link" href="#transactions" data-page="transactions">
+          <span class="nav-icon">↔</span><span>Transactions</span>
+        </a>
+        <a class="nav-link" href="#analytics" data-page="analytics">
+          <span class="nav-icon">▥</span><span>Analytics</span>
+        </a>
+        <a class="nav-link" href="#budget" data-page="budget">
+          <span class="nav-icon">◎</span><span>Budget</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="account-footer">
+          <span class="account-email" id="account-email"></span>
+          <button class="logout-button" id="logout-button" type="button">Sign out</button>
+        </div>
+        <p class="sidebar-footer">Spendly · Personal finance tracker</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="page" id="dashboard">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">OVERVIEW</p>
+            <h1>Dashboard</h1>
+            <p class="welcome-text">Here's how your money is looking.</p>
+          </div>
+          <div class="date-pill" id="current-date"></div>
+        </header>
+
+        <div class="summary-grid">
+          <article class="summary-card balance-card">
+            <div class="summary-top"><span>Total balance</span><span class="summary-icon">₹</span></div>
+            <h2 id="total-balance">₹0.00</h2>
+            <p>Your income minus expenses</p>
+          </article>
+          <article class="summary-card">
+            <div class="summary-top"><span>Total income</span><span class="summary-icon income-icon">↗</span></div>
+            <h2 id="total-income">₹0.00</h2>
+            <p>All recorded income</p>
+          </article>
+          <article class="summary-card">
+            <div class="summary-top"><span>Total expenses</span><span class="summary-icon expense-icon">↘</span></div>
+            <h2 id="total-expenses">₹0.00</h2>
+            <p>All recorded expenses</p>
+          </article>
+          <article class="summary-card">
+            <div class="summary-top"><span>Total savings</span><span class="summary-icon savings-icon">✧</span></div>
+            <h2 id="total-savings">₹0.00</h2>
+            <p>Income remaining after expenses</p>
+          </article>
+        </div>
+
+        <section class="panel dashboard-note">
+          <div>
+            <p class="eyebrow">YOUR MONEY, YOUR PLAN</p>
+            <h3>Stay aware of where it goes.</h3>
+            <p class="panel-subtitle">Add transactions regularly to keep your overview up to date.</p>
+          </div>
+          <a class="text-link" href="#transactions" data-page="transactions">View transactions →</a>
+        </section>
+
+        <section class="panel form-panel">
+          <div class="panel-header">
+            <div><h3>Add a transaction</h3><p class="panel-subtitle">Record income or an expense.</p></div>
+          </div>
+          <form id="transaction-form">
+            <div class="form-group">
+              <label for="transaction-title">Title</label>
+              <input id="transaction-title" type="text" maxlength="100" placeholder="e.g. Grocery shopping" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="transaction-type">Type</label>
+                <select id="transaction-type" required>
+                  <option value="expense">Expense</option>
+                  <option value="income">Income</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="transaction-amount">Amount (₹)</label>
+                <input id="transaction-amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="transaction-category">Category</label>
+                <select id="transaction-category" required>
+                  <option>Food</option><option>Shopping</option><option>Travel</option>
+                  <option>Bills</option><option>Education</option><option>Entertainment</option>
+                  <option>Salary</option><option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="transaction-date">Date</label>
+                <input id="transaction-date" type="date" required>
+              </div>
+            </div>
+            <button class="primary-button" type="submit">Add transaction</button>
+            <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </section>
+
+      <section class="page" id="transactions" hidden>
+        <header class="topbar">
+          <div><p class="eyebrow">ACTIVITY</p><h1>Transactions</h1><p class="welcome-text">Search, filter, edit, and manage your transactions.</p></div>
+          <div class="date-pill" id="transaction-count">Showing 0 transactions</div>
+        </header>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div><h3>All transactions</h3><p class="panel-subtitle">Your saved income and expenses.</p></div>
+          </div>
+          <div class="filter-panel">
+            <div class="filter-search">
+              <label for="search-transactions">Search</label>
+              <input id="search-transactions" type="search" placeholder="Search transactions">
+            </div>
+            <div class="filter-field">
+              <label for="filter-type">Type</label>
+              <select id="filter-type"><option value="all">All types</option><option value="income">Income</option><option value="expense">Expense</option></select>
+            </div>
+            <div class="filter-field">
+              <label for="filter-category">Category</label>
+              <select id="filter-category">
+                <option value="all">All categories</option>
+                <option>Food</option><option>Shopping</option><option>Travel</option>
+                <option>Bills</option><option>Education</option><option>Entertainment</option>
+                <option>Salary</option><option>Other</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="filter-from">From</label>
+              <input id="filter-from" type="date">
+            </div>
+            <div class="filter-field">
+              <label for="filter-to">To</label>
+              <input id="filter-to" type="date">
+            </div>
+            <button type="button" class="clear-filters-button" id="clear-filters">Clear filters</button>
+            <button type="button" class="export-csv-button" id="export-csv">↓ Export CSV</button>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead><tr><th>Title</th><th>Category</th><th>Date</th><th>Amount</th><th>Type</th><th>Actions</th></tr></thead>
+              <tbody id="transaction-list">
+                <tr><td class="empty-table" colspan="6">No transactions yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section class="page" id="analytics" hidden>
+        <header class="topbar">
+          <div><p class="eyebrow">INSIGHTS</p><h1>Analytics</h1><p class="welcome-text">Understand your spending patterns.</p></div>
+          <div class="date-pill" id="analytics-date"></div>
+        </header>
+        <div class="analytics-grid">
+          <section class="panel">
+            <div class="panel-header">
+              <div><h3>Expense overview</h3><p class="panel-subtitle">Monthly expense trends.</p></div>
+              <select class="period-select" id="chart-period" aria-label="Chart period">
+                <option value="6">Last 6 months</option><option value="12">Last 12 months</option>
+              </select>
+            </div>
+            <div class="chart-summary"><span class="chart-summary-label">Total expenses</span><strong id="chart-total">₹0.00</strong></div>
+            <div class="chart" id="expense-chart"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-header"><div><h3>Spending by category</h3><p class="panel-subtitle">Where your expenses go.</p></div></div>
+            <div class="category-total"><span>Total expenses</span><strong id="category-total">₹0.00</strong></div>
+            <div class="category-breakdown" id="category-breakdown"><p class="empty-message">Add expenses to see your breakdown.</p></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="page" id="budget" hidden>
+        <header class="topbar">
+          <div><p class="eyebrow">MONTHLY PLAN</p><h1>Budget</h1><p class="welcome-text">Keep your monthly spending on track.</p></div>
+          <div class="date-pill">Monthly budget</div>
+        </header>
+        <section class="panel budget-page-panel">
+          <div class="panel-header">
+            <div><h3>Monthly spending budget</h3><p class="panel-subtitle">Your spending compared with your monthly limit.</p></div>
+            <span class="budget-tag">Monthly</span>
+          </div>
+          <div class="budget-numbers">
+            <div><span class="muted-label">Spent this month</span><strong id="budget-spent">₹0.00</strong></div>
+            <div class="align-right"><span class="muted-label">Monthly limit</span><strong id="budget-limit-text">₹25,000.00</strong></div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="budget-progress"></div></div>
+          <div class="budget-foot"><span id="budget-percentage">0% used</span><span id="budget-remaining">₹25,000.00 remaining</span></div>
+          <p class="budget-tip" id="budget-tip">Your budget summary will appear here.</p>
+          <p class="budget-explainer">Only expenses from the current month count toward this budget.</p>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
